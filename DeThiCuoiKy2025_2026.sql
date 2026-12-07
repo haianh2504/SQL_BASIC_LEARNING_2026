@@ -1,3 +1,5 @@
+-- ( 2025 - 2026 ) ĐỀ THI CUỐI KỲ MÔN CƠ SỞ DỮ LIỆU
+
 -- a. Liệt kê mã thu nhập, nội dung, ngày phát sinh thu nhập và số tiền của các khoản thu nhập thuộc
 -- loại thu nhập có tên là ‘Phụ cấp chức vụ’ phát sinh trong năm 2025. Sắp xếp kết quả trả về theo ngày
 -- phát sinh thu nhập và mã thu nhập tăng dần. (1 điểm)
@@ -30,6 +32,8 @@ WHERE qtt.NamTT = 2025 AND qtt.TNCT > 200000000 AND NOT EXISTS(
     )
 );
 
+-- ( 2025 - 2026 ) ĐỀ THI CUỐI KỲ MÔN CƠ SỞ DỮ LIỆU
+
 -- d. Với mỗi quyết toán thuế có trạng thái đã hoàn thành, tính số lượng người phụ thuộc được giảm
 -- trừ của từng người nộp thuế. Thông tin hiển thị: Mã và họ tên người nộp thuế, năm tính thuế, số lượng
 -- người phụ thuộc. (1 điểm)
@@ -39,7 +43,6 @@ LEFT JOIN GIAMTRUNPT AS gtnpt ON qtt.MaQT = gtnpt.MaQT
 WHERE qtt.TTQT = 'Đã hoàn thành'
 GROUP BY nnt.MaNNT, nnt.HoTen, qtt.NamTT
 ORDER BY nnt.MaNNT, qtt.NamTT;
-
 -- e. Tìm mã số thuế cá nhân, họ tên của người nộp thuế đã hoàn thành quyết toán thuế năm 2025 và
 -- có phát sinh thu nhập thuộc tất cả các loại thu nhập không chịu thuế trong năm đó. (1 điểm)
 SELECT nnt.MSTCN, nnt.HoTen FROM NGUOINOPTHUE AS nnt
@@ -52,7 +55,6 @@ WHERE qtt.NamTT = 2025 AND qtt.TTQT = 'Đã hoàn thành' AND EXISTS(
         WHERE tn.MaLTN = ltn.MaLTN AND ltn.ChiuThue <> 0
     )
 );
-
 -- f. Trong năm tính thuế 2025, tìm người nộp thuế có tổng thu nhập cao nhất và đã hoàn thành việc
 -- quyết toán thuế ngay tại lần đóng tiền đầu tiên. Thông tin hiển thị: Mã và họ tên người nộp thuế, tổng
 -- thu nhập. (1 điểm)

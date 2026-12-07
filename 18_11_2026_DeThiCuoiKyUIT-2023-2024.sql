@@ -1,3 +1,4 @@
+-- ( 2023 - 2024 ) ĐỀ THI CUỐI KỲ MÔN CƠ SỞ DỮ LIỆU
 -- a 
 SELECT nv.MaNV, nv.HoTen, p.TenPhong FROM NHANVIEN AS nv
 INNER JOIN PHONG AS p ON nv.MaPhong = p.MaPhong
@@ -18,6 +19,7 @@ WHERE EXISTS(
   )
 );
 
+-- ( 2023 - 2024 ) ĐỀ THI CUỐI KỲ MÔN CƠ SỞ DỮ LIỆU
 -- d
 SELECT dt.MaDT, dt.TenDT, COUNT(*) AS SoLuongBBKH
 FROM DETAI AS dt
@@ -41,11 +43,9 @@ WHERE EXISTS(
   AND NOT EXISTS(
     SELECT 1 FROM CONGBOBB AS cb1
     WHERE cb1.MaNV = nv.MaNV
-    AND cb2.MaBB = bbkh.MaBB
+    AND cb1.MaBB = bbkh.MaBB
   )
 )
-
-
 -- f Với mỗi phòng, tìm nhân viên (MaNV, HoTen) tham gia ít đề tài nhất
 SELECT p.MaPhong, nv.MaNV, nv.HoTen FROM NHANVIEN AS nv
 INNER JOIN PHONG AS p ON nv.MaPhong = p.MaPhong

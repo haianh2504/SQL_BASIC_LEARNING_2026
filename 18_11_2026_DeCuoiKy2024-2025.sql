@@ -1,3 +1,4 @@
+-- ( 2024 - 2025 ) ĐỀ THI CUỐI KỲ MÔN CƠ SỞ DỮ LIỆU
 -- a
 SELECT lb.MaLB, lb.SoHieuCB, cb.SoGioBay, lb.TTLichBay FROM LICHBAY AS lb
 INNER JOIN CHUYENBAY AS cb ON lb.SoHieuCB = cb.SoHieuCB
@@ -27,6 +28,8 @@ WHERE dv.TTDatVe = 'Đã thanh toán' AND YEAR(dv.ThoiGianDV) = 2024 AND EXISTS(
     WHERE dv.MaDV = ctdv.MaDV AND v.MaLB = dv.MaLB AND lv.HangGhe = 'Phổ thông'
 )
 
+-- ( 2024 - 2025 ) ĐỀ THI CUỐI KỲ MÔN CƠ SỞ DỮ LIỆU
+
 -- d Trong các lịch bay có số hiệu chuyến bay “VN121”, thống kê số lượng các chi tiết đặt vé
 -- của từng loại vé đã được đặt trong năm 2024. Thông tin hiển thị: Mã loại vé, hạng ghế, số lượng.
 SELECT lv.MaLV, lv.HangGhe, COUNT(ct.MaDV) AS SoLuong FROM LOAIVE AS lv
@@ -35,7 +38,6 @@ INNER JOIN DATVE AS dv ON lb.MaLB = dv.MaLB
 INNER JOIN CTDV AS ct ON ct.MaDV = dv.MaDV
 WHERE MaLB = 'VN121' AND YEAR(dv.ThoiGianDV) = 2024
 GROUP BY lv.MaLV, lv.HangGhe;
-
 
 -- e Tìm mã và tên của khách hàng thành viên đã thanh toán đặt vé và đã đặt tất cả các loại vé
 -- của lịch bay có mã “VN101-080125” trong lần đặt vé đó
@@ -48,7 +50,6 @@ WHERE dv.MaLB = 'VN101-080125' AND dv.TTDatVe = 'Đã thanh toán' AND NOT EXIST
         WHERE ctdv.MaDV = dv.MaDV AND ctdv.MaLV = lv.MaLV
     )
 );
-
 -- f Trong các chuyến bay khởi hành từ sân bay có mã “SGN” trong năm 2025, tìm các lịch bay
 -- đã được đặt hết vé. Thông tin hiển thị: Số hiệu chuyến bay, mã lịch bay, thời gian khởi hành.
 SELECT lb.SoHieuCB, lb.MaLB, lb.GioDi FROM LICHBAY AS lb
